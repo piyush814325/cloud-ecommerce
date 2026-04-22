@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up – ShopCloud</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/auth.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="auth-page">
+
+  <!-- LEFT VISUAL -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <a href="../index.html" class="logo">Shop<span>Cloud</span></a>
+      <h2>Join the<br/>ShopCloud Family</h2>
+      <p>Create your free account and start enjoying a smarter shopping experience today.</p>
+      <div class="auth-perks">
+        <div class="perk"><i class="fas fa-shield-alt"></i><span>Secure & private – your data is safe</span></div>
+        <div class="perk"><i class="fas fa-tags"></i><span>Members-only deals & early access</span></div>
+        <div class="perk"><i class="fas fa-star"></i><span>Earn reward points on every order</span></div>
+        <div class="perk"><i class="fas fa-undo"></i><span>Easy returns within 30 days</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="auth-form-panel">
+    <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+
+    <h1>Create Account</h1>
+    <p class="subtitle">Already have an account? <a href="login.html">Sign in</a></p>
+
+    <div class="success-msg" id="successMsg">
+      <i class="fas fa-check-circle"></i> Account created! Redirecting to home...
+    </div>
+
+    <form id="signupForm" onsubmit="handleSignup(event)" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <div class="input-wrapper">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="firstName" placeholder="John" autocomplete="given-name"/>
+          </div>
+          <span class="error-msg" id="firstNameError"></span>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <div class="input-wrapper">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="lastName" placeholder="Doe" autocomplete="family-name"/>
+          </div>
+          <span class="error-msg" id="lastNameError"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <div class="input-wrapper">
+          <i class="fas fa-envelope input-icon"></i>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+        </div>
+        <span class="error-msg" id="emailError"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="password" placeholder="Min. 6 characters"
+                 oninput="checkPasswordStrength(this.value)" autocomplete="new-password"/>
+          <button type="button" class="toggle-pw" onclick="togglePassword('password', this)">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <div class="strength-label" id="strengthLabel"></div>
+        <span class="error-msg" id="passwordError"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password"/>
+          <button type="button" class="toggle-pw" onclick="togglePassword('confirmPassword', this)">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <span class="error-msg" id="confirmPasswordError"></span>
+      </div>
+
+      <div class="form-group">
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-weight:400">
+          <input type="checkbox" id="terms" style="width:auto;margin-top:3px"/>
+          <span>I agree to the <a href="#" style="color:var(--accent)">Terms of Service</a> and <a href="#" style="color:var(--accent)">Privacy Policy</a></span>
+        </label>
+        <span class="error-msg" id="termsError"></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+    </form>
+
+    <div class="divider">or sign up with</div>
+    <div class="social-btns">
+      <button class="btn-social" onclick="showToast('Social login coming soon!', 'default')">
+        <i class="fab fa-google" style="color:#ea4335"></i> Google
+      </button>
+      <button class="btn-social" onclick="showToast('Social login coming soon!', 'default')">
+        <i class="fab fa-facebook-f" style="color:#1877f2"></i> Facebook
+      </button>
+    </div>
+
+    <p class="terms-text">By signing up, you agree to receive marketing emails. You can unsubscribe any time.</p>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+<script>
+  if (getCurrentUser()) window.location.href = '../index.html';
+
+  function togglePassword(id, btn) {
+    const input = document.getElementById(id);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+      input.type = 'password';
+      icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+  }
+</script>
+</body>
+</html>

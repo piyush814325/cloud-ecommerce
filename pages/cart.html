@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart – ShopCloud</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--primary), #2d2b55);
+      color: #fff; padding: 60px 0 48px; text-align: center;
+    }
+    .page-hero h1 { font-family: var(--font-display); font-size: 42px; margin-bottom: 10px; }
+    .page-hero p { opacity: 0.75; font-size: 16px; }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 28px;
+      max-width: 1200px;
+      margin: 48px auto;
+      padding: 0 24px;
+    }
+
+    /* CART ITEMS */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+    .cart-item:hover { transform: translateX(4px); }
+    .cart-item-img {
+      width: 90px; height: 90px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-cat { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .cart-item-name { font-family: var(--font-display); font-size: 15px; margin-bottom: 6px; color: var(--primary); }
+    .cart-item-price { font-size: 14px; color: var(--muted); }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border-radius: 50px;
+      padding: 6px 12px;
+    }
+    .qty-control button {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: 12px;
+      width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      transition: background 0.2s, color 0.2s;
+    }
+    .qty-control button:hover { background: var(--accent); color: #fff; }
+    .qty-control span { font-weight: 700; font-size: 14px; min-width: 20px; text-align: center; }
+    .cart-item-subtotal { font-weight: 700; font-size: 16px; color: var(--primary); min-width: 70px; text-align: right; }
+    .remove-btn {
+      background: none; border: none; cursor: pointer;
+      color: #dc2626; font-size: 14px;
+      padding: 6px; border-radius: 6px;
+      transition: background 0.2s;
+    }
+    .remove-btn:hover { background: #fef2f2; }
+
+    /* EMPTY CART */
+    .empty-cart {
+      text-align: center; padding: 80px 20px;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .empty-cart i { font-size: 64px; color: #e5e7eb; margin-bottom: 20px; display: block; }
+    .empty-cart h3 { font-family: var(--font-display); font-size: 24px; margin-bottom: 10px; }
+    .empty-cart p { color: var(--muted); margin-bottom: 28px; }
+
+    /* SUMMARY */
+    .cart-summary {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+      align-self: start;
+    }
+    .cart-summary h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      margin-bottom: 24px;
+      color: var(--primary);
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .summary-row:last-of-type { border-bottom: none; }
+    .summary-row .label { color: var(--muted); }
+    .summary-row .value { font-weight: 600; }
+    .summary-row.total .label { font-size: 16px; font-weight: 700; color: var(--primary); }
+    .summary-row.total .value { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .free-ship { color: #16a34a; font-size: 12px; margin-top: 4px; }
+    .checkout-btn { margin-top: 20px; }
+
+    @media (max-width: 900px) {
+      .cart-layout { grid-template-columns: 1fr; }
+      .cart-summary { position: static; }
+    }
+    @media (max-width: 480px) {
+      .cart-item { flex-wrap: wrap; }
+      .cart-item-actions { width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="logo">Shop<span>Cloud</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="cart.html" class="active">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <div id="guestActions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+      <div id="userActions" style="display:none;">
+        <span class="welcome-msg" id="welcomeMsg"></span>
+        <button class="btn btn-outline" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>Your Cart</h1>
+  <p>Review your items before checkout</p>
+</div>
+
+<div class="cart-layout">
+  <div>
+    <div id="cartItems">Loading...</div>
+  </div>
+
+  <aside>
+    <div class="cart-summary" id="cartSummary">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span class="label">Subtotal</span>
+        <span class="value" id="subtotalAmt">₹0</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Shipping<br/><span class="free-ship">Free on orders above ₹500</span></span>
+        <span class="value" id="shippingAmt">₹99</span>
+      </div>
+      <div class="summary-row total">
+        <span class="label">Total</span>
+        <span class="value" id="totalAmt">₹0</span>
+      </div>
+      <div class="checkout-btn">
+        <button class="btn btn-primary btn-block btn-lg" onclick="checkout()">
+          <i class="fas fa-lock"></i> Proceed to Checkout
+        </button>
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <a href="products.html" style="font-size:13px;color:var(--muted)">
+          <i class="fas fa-arrow-left"></i> Continue Shopping
+        </a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="logo">Shop<span>Cloud</span></div><p>Your one-stop cloud-powered shopping destination.</p></div>
+      <div><h4>Quick Links</h4><ul><li><a href="../index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="cart.html">Cart</a></li></ul></div>
+      <div><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="signup.html">Sign Up</a></li></ul></div>
+      <div><h4>Contact</h4><p>support@shopcloud.com</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 ShopCloud. Cloud Subject Project.</p></div>
+  </div>
+</footer>
+
+<script src="../js/auth.js"></script>
+<script src="../js/products.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+  checkAuth();
+  renderCartPage();
+  updateCartCount();
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+</script>
+</body>
+</html>

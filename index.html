@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopCloud – Modern E-Commerce</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">Shop<span>Cloud</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="pages/products.html">Products</a></li>
+      <li><a href="pages/cart.html">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <div id="guestActions">
+        <a href="pages/login.html" class="btn btn-outline">Login</a>
+        <a href="pages/signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+      <div id="userActions" style="display:none;">
+        <span class="welcome-msg" id="welcomeMsg"></span>
+        <button class="btn btn-outline" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">☁️ Cloud-Powered Shopping</p>
+    <h1>Discover <span>Products</span><br/>You'll Love</h1>
+    <p class="hero-sub">Explore our curated collection of trending items — delivered fast, priced right.</p>
+    <div class="hero-btns">
+      <a href="pages/products.html" class="btn btn-primary btn-lg">Shop Now</a>
+      <a href="pages/products.html" class="btn btn-ghost btn-lg">Explore Deals</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>2K+</strong><span>Products</span></div>
+      <div><strong>10K+</strong><span>Customers</span></div>
+      <div><strong>99%</strong><span>Satisfaction</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="floating-card card1"><i class="fas fa-tag"></i> 40% OFF</div>
+    <div class="floating-card card2"><i class="fas fa-truck"></i> Free Shipping</div>
+    <div class="blob"></div>
+    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=500&q=80" alt="Shopping" class="hero-img"/>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="cat-grid">
+      <a href="pages/products.html?cat=electronics" class="cat-card">
+        <i class="fas fa-laptop"></i>
+        <span>Electronics</span>
+      </a>
+      <a href="pages/products.html?cat=fashion" class="cat-card">
+        <i class="fas fa-tshirt"></i>
+        <span>Fashion</span>
+      </a>
+      <a href="pages/products.html?cat=home" class="cat-card">
+        <i class="fas fa-couch"></i>
+        <span>Home & Living</span>
+      </a>
+      <a href="pages/products.html?cat=sports" class="cat-card">
+        <i class="fas fa-dumbbell"></i>
+        <span>Sports</span>
+      </a>
+      <a href="pages/products.html?cat=beauty" class="cat-card">
+        <i class="fas fa-spa"></i>
+        <span>Beauty</span>
+      </a>
+      <a href="pages/products.html?cat=books" class="cat-card">
+        <i class="fas fa-book"></i>
+        <span>Books</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Featured Products</h2>
+      <a href="pages/products.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<section class="promo-banner">
+  <div class="container">
+    <div class="banner-content">
+      <h2>☁️ Cloud Sale is Live!</h2>
+      <p>Up to <strong>50% off</strong> on selected items. Limited time only.</p>
+      <a href="pages/products.html" class="btn btn-white btn-lg">Grab Deals</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">Shop<span>Cloud</span></div>
+        <p>Your one-stop cloud-powered shopping destination.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pages/products.html">Products</a></li>
+          <li><a href="pages/cart.html">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <ul>
+          <li><a href="pages/login.html">Login</a></li>
+          <li><a href="pages/signup.html">Sign Up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>support@shopcloud.com</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ShopCloud. Cloud Subject Project.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  checkAuth();
+  renderFeatured();
+  updateCartCount();
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+</script>
+</body>
+</html>

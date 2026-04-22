@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products – ShopCloud</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #2d2b55 100%);
+      color: #fff;
+      padding: 60px 0 48px;
+      text-align: center;
+    }
+    .page-hero h1 { font-family: var(--font-display); font-size: 42px; margin-bottom: 10px; }
+    .page-hero p { opacity: 0.75; font-size: 16px; }
+
+    .products-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      max-width: 1200px;
+      margin: 48px auto;
+      padding: 0 24px;
+    }
+
+    /* SIDEBAR */
+    .sidebar { position: sticky; top: 90px; align-self: start; }
+    .filter-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .filter-card h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      margin-bottom: 18px;
+      color: var(--primary);
+    }
+    .filter-list { display: flex; flex-direction: column; gap: 10px; }
+    .filter-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--muted);
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { background: #fff1f3; color: var(--accent); }
+    .filter-btn.active { background: var(--accent); color: #fff; }
+    .filter-btn i { width: 16px; text-align: center; }
+
+    /* PRODUCTS AREA */
+    .products-area {}
+    .products-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 18px;
+      flex: 1;
+      max-width: 380px;
+      transition: border-color 0.2s;
+    }
+    .search-box:focus-within { border-color: var(--accent); }
+    .search-box input {
+      border: none;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background: transparent;
+      flex: 1;
+      color: var(--text);
+    }
+    .search-box i { color: var(--muted); }
+    .results-count { font-size: 14px; color: var(--muted); white-space: nowrap; }
+
+    .no-results {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--muted);
+    }
+    .no-results i { font-size: 48px; margin-bottom: 16px; opacity: 0.3; display: block; }
+    .no-results p { font-size: 16px; }
+
+    @media (max-width: 768px) {
+      .products-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .filter-list { flex-direction: row; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="logo">Shop<span>Cloud</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="cart.html">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <div id="guestActions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+      <div id="userActions" style="display:none;">
+        <span class="welcome-msg" id="welcomeMsg"></span>
+        <button class="btn btn-outline" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>All Products</h1>
+  <p>Discover our full collection – quality items at great prices</p>
+</div>
+
+<div class="products-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="filter-card">
+      <h3>Categories</h3>
+      <div class="filter-list">
+        <button class="filter-btn active" data-cat="all" onclick="setFilter('all', this)">
+          <i class="fas fa-th"></i> All
+        </button>
+        <button class="filter-btn" data-cat="electronics" onclick="setFilter('electronics', this)">
+          <i class="fas fa-laptop"></i> Electronics
+        </button>
+        <button class="filter-btn" data-cat="fashion" onclick="setFilter('fashion', this)">
+          <i class="fas fa-tshirt"></i> Fashion
+        </button>
+        <button class="filter-btn" data-cat="home" onclick="setFilter('home', this)">
+          <i class="fas fa-couch"></i> Home & Living
+        </button>
+        <button class="filter-btn" data-cat="sports" onclick="setFilter('sports', this)">
+          <i class="fas fa-dumbbell"></i> Sports
+        </button>
+        <button class="filter-btn" data-cat="beauty" onclick="setFilter('beauty', this)">
+          <i class="fas fa-spa"></i> Beauty
+        </button>
+        <button class="filter-btn" data-cat="books" onclick="setFilter('books', this)">
+          <i class="fas fa-book"></i> Books
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="products-area">
+    <div class="products-toolbar">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search products..." oninput="doSearch(this.value)"/>
+      </div>
+      <span class="results-count" id="resultsCount">12 products</span>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="logo">Shop<span>Cloud</span></div><p>Your one-stop cloud-powered shopping destination.</p></div>
+      <div><h4>Quick Links</h4><ul><li><a href="../index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="cart.html">Cart</a></li></ul></div>
+      <div><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="signup.html">Sign Up</a></li></ul></div>
+      <div><h4>Contact</h4><p>support@shopcloud.com</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 ShopCloud. Cloud Subject Project.</p></div>
+  </div>
+</footer>
+
+<script src="../js/auth.js"></script>
+<script src="../js/products.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+  checkAuth();
+  updateCartCount();
+
+  let currentFilter = 'all';
+  let currentSearch = '';
+
+  // Check URL param for category filter
+  const params = new URLSearchParams(window.location.search);
+  const catParam = params.get('cat');
+  if (catParam) {
+    currentFilter = catParam;
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.cat === catParam);
+    });
+  }
+
+  renderProducts(currentFilter, currentSearch);
+  updateCount();
+
+  function setFilter(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(currentFilter, currentSearch);
+    updateCount();
+  }
+
+  function doSearch(val) {
+    currentSearch = val;
+    renderProducts(currentFilter, currentSearch);
+    updateCount();
+  }
+
+  function updateCount() {
+    let list = PRODUCTS;
+    if (currentFilter !== 'all') list = list.filter(p => p.category === currentFilter);
+    if (currentSearch) list = list.filter(p => p.name.toLowerCase().includes(currentSearch.toLowerCase()));
+    document.getElementById('resultsCount').textContent = `${list.length} product${list.length !== 1 ? 's' : ''}`;
+  }
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
